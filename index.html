@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adega do Edu · Taboão da Serra</title>
-<meta name="description" content="Adega do Edu: bebidas geladas, drinks e petiscos em Taboão da Serra (SP). Terça a domingo a partir das 10h. Comanda no celular, Pix e cartão.">
+<meta name="description" content="Adega do Edu: bebidas geladas, drinks e petiscos em Taboão da Serra (SP). Terça a sexta das 12h à meia-noite, sábado das 10h à meia-noite e domingo das 10h às 19h.">
 <meta property="og:title" content="Adega do Edu · Taboão da Serra">
-<meta property="og:description" content="Boa conversa, bons momentos. Bebidas geladas, drinks e petiscos. Terça a domingo a partir das 10h.">
+<meta property="og:description" content="Boa conversa, bons momentos. Bebidas geladas, drinks e petiscos. Terça a domingo, perto de você.">
 <meta property="og:image" content="https://adegadoedu.github.io/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0805">
@@ -186,7 +186,7 @@ footer a{color:#e8d7b0}
     <a class="btn ouro" href="#produtos">Ver produtos e preços</a>
     <a class="btn linha" href="#local">Como chegar</a>
    </div>
-   <div class="hoje" id="hoje"><i></i><span>Terça a domingo, a partir das 10h</span></div>
+   <div class="hoje" id="hoje"><i></i><span>Terça a domingo</span></div>
    <div class="tags"><span>Amigos</span><span>Petiscos</span><span>Drinks</span><span>Cerveja gelada</span></div>
   </div>
   <div class="selo"><img src="logo.jpg" alt="Logo da Adega do Edu: Boa conversa, bons momentos"></div>
@@ -266,12 +266,12 @@ footer a{color:#e8d7b0}
   <div class="local">
    <div>
     <table class="tabela" id="horario">
-     <tr data-d="2"><td>Terça</td><td>a partir das 10h</td></tr>
-     <tr data-d="3"><td>Quarta</td><td>a partir das 10h</td></tr>
-     <tr data-d="4"><td>Quinta</td><td>a partir das 10h</td></tr>
-     <tr data-d="5"><td>Sexta</td><td>a partir das 10h</td></tr>
-     <tr data-d="6"><td>Sábado</td><td>a partir das 10h</td></tr>
-     <tr data-d="0"><td>Domingo</td><td>a partir das 10h</td></tr>
+     <tr data-d="2"><td>Terça</td><td>12h à meia-noite</td></tr>
+     <tr data-d="3"><td>Quarta</td><td>12h à meia-noite</td></tr>
+     <tr data-d="4"><td>Quinta</td><td>12h à meia-noite</td></tr>
+     <tr data-d="5"><td>Sexta</td><td>12h à meia-noite</td></tr>
+     <tr data-d="6"><td>Sábado</td><td>10h à meia-noite</td></tr>
+     <tr data-d="0"><td>Domingo</td><td>10h às 19h</td></tr>
      <tr data-d="1"><td>Segunda</td><td style="color:var(--suave)">folga</td></tr>
     </table>
     <div class="pico"><h4>Quer ser atendido rapidinho? Estes são os horários de mais movimento:</h4>
@@ -293,7 +293,7 @@ footer a{color:#e8d7b0}
   <details><summary>Quais formas de pagamento aceitam?</summary><p>Dinheiro, Pix, débito, crédito e vale-alimentação Alelo.</p></details>
   <details><summary>Fazem saque?</summary><p>Não fazemos saque, nem por Pix nem por cartão. Todo valor que passa pelo caixa conta como faturamento e paga imposto.</p></details>
   <details><summary>Posso abrir comanda e pagar depois?</summary><p>Clientes cadastrados podem abrir comanda com o prazo combinado no balcão e acompanhar tudo pelo celular.</p></details>
-  <details><summary>Abre todo dia?</summary><p>De terça a domingo, faça chuva ou faça sol, a partir das 10h. Segunda é dia de folga.</p></details>
+  <details><summary>Abre todo dia?</summary><p>De terça a domingo, faça chuva ou faça sol. Terça a sexta das 12h à meia-noite, sábado das 10h à meia-noite e domingo das 10h às 19h. Segunda é dia de folga.</p></details>
  </div>
 </section>
 </main>
@@ -302,7 +302,7 @@ footer a{color:#e8d7b0}
  <div class="wrap">
   <div><b class="slab" style="font-size:20px">ADEGA <span class="script" style="color:var(--ouro)">do Edu</span></b><p style="margin-top:8px">Boa conversa, bons momentos. Desde 2023 em Taboão da Serra.</p></div>
   <div><b>Endereço</b><p>Rua Felice Del Paggio, 101<br>Taboão da Serra (SP) · 06786-370</p></div>
-  <div><b>Contato</b><p><a href="https://wa.me/5511976064523">WhatsApp (11) 97606-4523</a><br>Terça a domingo, a partir das 10h</p></div>
+  <div><b>Contato</b><p><a href="https://wa.me/5511976064523">WhatsApp (11) 97606-4523</a><br>Ter a sex 12h–0h · Sáb 10h–0h · Dom 10h–19h</p></div>
   <div class="legal"><strong>BEBA COM MODERAÇÃO · SE BEBER, NÃO DIRIJA</strong><br>Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
  </div>
 </footer>
@@ -316,9 +316,16 @@ footer a{color:#e8d7b0}
  document.getElementById('idSim').onclick=()=>{try{localStorage.setItem('adega_18','1')}catch(e){}ig.hidden=true};
  document.getElementById('idNao').onclick=()=>{document.getElementById('idMenor').hidden=false};
  /* hoje */
+ /* horário: [abre, fecha] em horas; 24 = meia-noite; segunda (1) é folga */
+ const HOR={2:[12,24],3:[12,24],4:[12,24],5:[12,24],6:[10,24],0:[10,19]},NOME=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+ const hhTx=x=>x===24?'meia-noite':x+'h';
+ function status(){const n=new Date(),d=n.getDay(),hr=n.getHours()+n.getMinutes()/60,H=HOR[d];
+  if(H&&hr>=H[0]&&hr<H[1])return {ab:true,tx:`Aberto agora · fecha ${H[1]===24?'à meia-noite':'às '+hhTx(H[1])}`};
+  if(H&&hr<H[0])return {ab:false,tx:`Fechado agora · abre hoje às ${hhTx(H[0])}`};
+  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(HOR[dd])return {ab:false,tx:`${d===1?'Segunda é folga':'Fechado agora'} · abre ${i===1?'amanhã':NOME[dd]} às ${hhTx(HOR[dd][0])}`}}}
  const d=new Date().getDay(),h=document.getElementById('hoje');
- if(d===1){h.classList.add('folga');h.querySelector('span').textContent='Hoje é segunda: dia de folga. Voltamos amanhã às 10h.'}
- else h.querySelector('span').textContent='Hoje estamos abertos a partir das 10h';
+ function pintar(){const st=status();h.classList.toggle('folga',!st.ab);h.querySelector('span').textContent=st.tx}
+ pintar();setInterval(pintar,60000);
  const tr=document.querySelector('#horario tr[data-d="'+d+'"]');if(tr)tr.classList.add('hj');
  /* produtos: catálogo publicado pelo caixa (sem tabacaria) */
  const URL_='https://pigxqmdmhnagghdzwvmu.supabase.co',KEY='sb_publishable_kUvkWcIttr3dcKMyab3dOA_2jW0taoi';
