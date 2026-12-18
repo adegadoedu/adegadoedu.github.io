@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adega do Edu · Taboão da Serra</title>
+<meta name="description" content="Adega do Edu: bebidas geladas, drinks e petiscos em Taboão da Serra (SP). Terça a domingo a partir das 10h. Comanda no celular, Pix e cartão.">
+<meta property="og:title" content="Adega do Edu · Taboão da Serra">
+<meta property="og:description" content="Boa conversa, bons momentos. Bebidas geladas, drinks e petiscos. Terça a domingo a partir das 10h.">
+<meta property="og:image" content="https://adegadoedu.github.io/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0805">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:'Alfa Slab One';src:url(fontes/alfa-slab-one-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Kaushan Script';src:url(fontes/kaushan-script-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';src:url(fontes/dm-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(fontes/dm-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(fontes/dm-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--preto:#0b0805;--madeira:#2a1a0e;--madeira2:#4a2e17;--creme:#efe2c4;--creme2:#f8f1e1;--ouro:#e8a22b;--ouro2:#c9871c;--bronze:#a67e42;--verde:#2f6b35;--tinta:#1d140b;--suave:#6e5d48;--linha:#e2d4b6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--tinta);background:var(--creme2);line-height:1.5;font-size:16px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;letter-spacing:.01em}
+.script{font-family:'Kaushan Script',cursive}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(11,8,5,.94);backdrop-filter:blur(8px);border-bottom:1px solid #3a2a17}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.nav .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--creme)}
+.nav .marca img{width:44px;height:44px;border-radius:50%}
+.nav .marca b{font-family:'Alfa Slab One';font-weight:400;font-size:18px;letter-spacing:.02em}
+.nav .marca b span{font-family:'Kaushan Script';color:var(--ouro);font-size:20px;margin-left:4px}
+.nav ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+.nav ul a{color:#d9c9a6;text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
+.nav ul a:hover{background:#21170d;color:var(--creme)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;border-radius:12px;padding:13px 22px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.ouro{background:var(--ouro);color:#1d1306}
+.btn.ouro:hover{background:#f1b240}
+.btn.linha{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 2px #6b5233}
+.btn.linha:hover{box-shadow:inset 0 0 0 2px var(--ouro)}
+.btn.escuro{background:var(--tinta);color:var(--creme2)}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:10px}
+.wa svg{width:20px;height:20px}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 70% 20%,#3b2513 0%,transparent 60%),radial-gradient(800px 400px at 10% 90%,#1d3a1f55 0%,transparent 60%),var(--preto);color:var(--creme);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.kicker{color:var(--ouro);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;margin:12px 0 16px;color:var(--creme)}
+.hero h1 .script{color:var(--ouro);font-size:1.05em;display:inline-block;transform:rotate(-3deg)}
+.hero p.lead{font-size:19px;color:#d6c7a6;max-width:34em}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hoje{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 14px;border-radius:999px;background:#1b130b;border:1px solid #3a2a17;font-weight:500;color:#e8dcc0}
+.hoje i{width:10px;height:10px;border-radius:50%;background:#5fbf6a;box-shadow:0 0 0 4px #5fbf6a33}
+.hoje.folga i{background:#c9871c;box-shadow:0 0 0 4px #c9871c33}
+.selo{justify-self:center;width:min(440px,90%);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 30px 80px #000c,0 0 0 6px #2a1a0e,0 0 0 8px #6b5233}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cdb98d;border:1px solid #4a3720;border-radius:999px;padding:5px 12px}
+/* faixas */
+section{padding:72px 0}
+.titulo{margin-bottom:28px}
+.titulo .kicker{color:var(--ouro2)}
+.titulo h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin-top:6px}
+.titulo p{color:var(--suave);font-size:17px;margin-top:8px;max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:22px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--suave)}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--tinta);color:var(--ouro);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ic svg{width:24px;height:24px}
+/* produtos */
+#produtos{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filtros button{font:inherit;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid var(--linha);background:var(--creme2);cursor:pointer;color:var(--tinta)}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--creme2);border-color:var(--tinta)}
+.filtros input{margin-left:auto;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--creme2);min-width:240px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.prod{border:1px solid var(--linha);border-radius:14px;padding:14px;background:var(--creme2);display:flex;flex-direction:column;gap:6px;min-height:112px}
+.prod b{font-size:15px;line-height:1.3}
+.prod .pr{margin-top:auto;font-family:'Alfa Slab One';font-size:20px;color:var(--tinta)}
+.prod .de{font-size:13px;color:var(--suave);text-decoration:line-through;margin-right:6px;font-family:'DM Sans'}
+.prod .tg{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:2px 7px;background:#f6d9a0;color:#7a4b06}
+.prod.sem{opacity:.55}
+.prod.sem .tg{background:#e6dccb;color:#6e5d48}
+.aviso{margin-top:18px;font-size:14px;color:var(--suave)}
+.vazio{padding:28px;border:1px dashed var(--linha);border-radius:14px;text-align:center;color:var(--suave)}
+.mais{margin-top:16px;text-align:center}
+/* comanda */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bloco{border-radius:20px;padding:28px;background:var(--tinta);color:var(--creme)}
+.bloco h3{font-family:'Alfa Slab One';font-weight:400;font-size:24px;margin-bottom:8px}
+.bloco p{color:#d1c19e;margin-bottom:16px}
+.bloco ol{margin:0 0 18px 20px;color:#e6d9bb}
+.bloco ol li{margin:4px 0}
+.bloco.claro{background:#fff;color:var(--tinta);border:1px solid var(--linha)}
+.bloco.claro p{color:var(--suave)}
+.bloco.claro ol{color:var(--tinta)}
+/* jogos */
+.jogos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.jogo{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--linha);text-decoration:none;display:flex;flex-direction:column}
+.jogo .cap{height:120px;display:flex;align-items:center;justify-content:center;font-family:'Alfa Slab One';font-size:30px;color:#fff;letter-spacing:.03em}
+.jogo .tx{padding:18px}
+.jogo .tx p{color:var(--suave);margin:4px 0 12px}
+.jogo .tx span{font-weight:700;color:var(--ouro2)}
+/* horario e mapa */
+.local{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:stretch}
+.tabela{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.tabela td{padding:11px 16px;border-top:1px solid var(--linha)}
+.tabela tr:first-child td{border-top:0}
+.tabela td:last-child{text-align:right;font-weight:700}
+.tabela tr.hj td{background:#fbefd6}
+.mapa{border-radius:18px;overflow:hidden;border:1px solid var(--linha);min-height:320px;background:#e9e0cc}
+.mapa iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.pico{margin-top:16px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px}
+.pico h4{font-size:15px;margin-bottom:8px}
+.pico li{list-style:none;display:flex;justify-content:space-between;padding:4px 0;color:var(--suave)}
+.pico li b{color:var(--tinta)}
+/* faq */
+details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--suave);margin-top:8px}
+/* rodapé */
+footer{background:var(--preto);color:#bfae8a;padding:44px 0 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+footer b{color:var(--creme)}
+footer a{color:#e8d7b0}
+.legal{grid-column:1/-1;border-top:1px solid #2d2115;padding-top:18px;margin-top:8px;font-size:13px;color:#9c8b69;text-align:center}
+.legal strong{color:var(--ouro);letter-spacing:.06em}
+/* idade */
+.idade[hidden]{display:none!important}
+.idade{position:fixed;inset:0;z-index:50;background:rgba(6,4,2,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.idade .cx{background:var(--tinta);color:var(--creme);border:1px solid #4a3720;border-radius:22px;padding:30px;max-width:420px;text-align:center}
+.idade img{width:120px;height:120px;border-radius:50%;margin:0 auto 14px}
+.idade h2{font-size:26px;margin-bottom:8px}
+.idade p{color:#cdbd99;margin-bottom:20px}
+.idade .acoes{display:flex;gap:10px;justify-content:center}
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #0005}
+.zap svg{width:32px;height:32px}
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:1fr;padding-top:32px;text-align:left}
+ .selo{width:240px;grid-row:1}
+ .cards,.jogos,.duas,.local{grid-template-columns:1fr}
+ .nav ul{display:none}
+ footer .wrap{grid-template-columns:1fr}
+ .filtros input{margin-left:0;min-width:0;flex:1 1 100%}
+ section{padding:52px 0}
+}
+</style>
+</head>
+<body>
+<div class="idade" id="idade" hidden>
+ <div class="cx" role="dialog" aria-modal="true" aria-labelledby="idT">
+  <img src="logo.jpg" alt="">
+  <h2 id="idT">Você tem 18 anos ou mais?</h2>
+  <p>Este site mostra bebidas alcoólicas. A venda é proibida para menores de 18 anos.</p>
+  <div class="acoes"><button class="btn ouro" id="idSim">Sim, tenho</button><button class="btn linha" id="idNao">Não</button></div>
+  <p id="idMenor" hidden style="margin:18px 0 0">Volte quando fizer 18. Enquanto isso, conheça o <a href="https://adegadoedu.github.io/Tycoon/" style="color:var(--ouro)">jogo da Adega</a>, para todas as idades.</p>
+ </div>
+</div>
+
+<header>
+ <div class="wrap nav">
+  <a class="marca" href="#inicio"><img src="logo.jpg" alt=""><b>ADEGA<span>do Edu</span></b></a>
+  <ul>
+   <li><a href="#produtos">Produtos</a></li>
+   <li><a href="#comanda">Comanda</a></li>
+   <li><a href="#vale">Vale presente</a></li>
+   <li><a href="#jogos">Jogos</a></li>
+   <li><a href="#local">Como chegar</a></li>
+  </ul>
+  <a class="btn ouro sm wa" href="https://wa.me/5511976064523?text=Ol%C3%A1%2C%20Adega%20do%20Edu!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+ </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <div class="kicker">Taboão da Serra · desde 2023</div>
+   <h1>Boa conversa,<br>bons <span class="script">momentos.</span></h1>
+   <p class="lead">Cerveja gelada, drinks e petiscos na sua adega de bairro. Atendimento do próprio Edu, preço que não muda toda semana e comanda que você acompanha pelo celular.</p>
+   <div class="acoes">
+    <a class="btn ouro" href="#produtos">Ver produtos e preços</a>
+    <a class="btn linha" href="#local">Como chegar</a>
+   </div>
+   <div class="hoje" id="hoje"><i></i><span>Terça a domingo, a partir das 10h</span></div>
+   <div class="tags"><span>Amigos</span><span>Petiscos</span><span>Drinks</span><span>Cerveja gelada</span></div>
+  </div>
+  <div class="selo"><img src="logo.jpg" alt="Logo da Adega do Edu: Boa conversa, bons momentos"></div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Por que a Adega</div><h2>Do jeito que adega de bairro tem que ser</h2></div>
+  <div class="cards">
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Preço estável</h3><p>Os preços mudam pouco. Você sabe quanto vai pagar sem surpresa no balcão.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><h3>Comanda no celular</h3><p>Clientes cadastrados acompanham a conta pelo link e pagam por Pix, sem papel e sem susto.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18l-2 12H5L3 9Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><h3>Pix e cartão</h3><p>Débito, crédito, Pix e vale-alimentação Alelo. Tudo na hora, direto no caixa.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="produtos">
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Vitrine</div><h2>Produtos e preços</h2><p>Os mesmos preços do balcão, atualizados pelo caixa da Adega.</p></div>
+  <div class="filtros" id="filtros"><input id="busca" type="search" placeholder="Buscar produto…" aria-label="Buscar produto"></div>
+  <div class="grade" id="grade"><div class="vazio">Carregando os produtos…</div></div>
+  <div class="mais" id="mais" hidden><button class="btn escuro sm" id="verMais">Ver mais produtos</button></div>
+  <p class="aviso">Preços da loja física, sujeitos a alteração sem aviso. Venda de bebidas alcoólicas proibida para menores de 18 anos. Produtos de tabacaria não são anunciados on-line.</p>
+ </div>
+</section>
+
+<section id="comanda">
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Cliente da casa</div><h2>Sua comanda no celular</h2><p>Com o cadastro você ganha um link só seu: acompanha a conta, paga por Pix e, pelo app, reserva para retirar no balcão.</p></div>
+  <div class="duas">
+   <div class="bloco">
+    <h3>Ainda não tenho cadastro</h3>
+    <ol><li>Preencha nome, celular e data de nascimento</li><li>Mostre a tela no caixa para liberar</li><li>Pronto: seu link pessoal aparece no celular</li></ol>
+    <a class="btn ouro" href="https://adegadoedu.github.io/Comanda/?cadastro=1">Fazer meu cadastro</a>
+   </div>
+   <div class="bloco claro">
+    <h3>Já sou cliente</h3>
+    <p>Abra o link que você recebeu no WhatsApp. Se instalou o app da comanda, ele abre direto na sua conta.</p>
+    <ol><li><b>Peça e retire:</b> reserve pelo app e retire já separado</li><li><b>Pix na hora:</b> o caixa confirma sozinho</li><li><b>Avalie o atendimento</b> depois de fechar a conta</li></ol>
+    <a class="btn escuro" href="https://adegadoedu.github.io/Comanda/">Abrir minha comanda</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="vale" style="background:var(--tinta);color:var(--creme)">
+ <div class="wrap duas" style="align-items:center">
+  <div>
+   <div class="kicker">Para presentear</div>
+   <h2 style="font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:6px 0 12px">Vale presente da Adega</h2>
+   <p style="color:#d1c19e;font-size:17px;margin-bottom:18px">Valores fixos, uso único e validade de 30 dias. Sai em cartão impresso ou digital, com artes de Natal, Ano Novo, Carnaval, Páscoa e Dia das Mães.</p>
+   <a class="btn ouro" href="https://wa.me/5511976064523?text=Quero%20um%20vale%20presente%20da%20Adega%20do%20Edu" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+  </div>
+  <div style="justify-self:center;width:min(360px,100%);aspect-ratio:1.58;border-radius:18px;background:linear-gradient(135deg,#6b1d1d,#2a0f0f 60%,#0b0805);box-shadow:0 24px 60px #000a;position:relative;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+   <div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" alt="" style="width:42px;height:42px;border-radius:50%"><b class="slab" style="font-size:16px;color:var(--creme)">VALE PRESENTE</b></div>
+   <div class="script" style="font-size:34px;color:var(--ouro);line-height:1">Boas festas!</div>
+   <div style="font-size:12px;letter-spacing:.14em;color:#e3cfa3">ADEGA DO EDU · USE NO CAIXA</div>
+  </div>
+ </div>
+</section>
+
+<section id="jogos">
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Para jogar</div><h2>Os jogos da Adega</h2><p>Feitos aqui mesmo. No Tycoon você administra a sua adega e pode trocar o dinheiro do jogo por cupom de desconto de verdade.</p></div>
+  <div class="jogos">
+   <a class="jogo" href="https://adegadoedu.github.io/Tycoon/"><div class="cap" style="background:linear-gradient(135deg,#a67e42,#4a2e17)">TYCOON</div><div class="tx"><b>Adega do Edu Tycoon</b><p>Monte e cuide da sua adega. Para todas as idades.</p><span>Jogar →</span></div></a>
+   <a class="jogo" href="https://adegadoedu.github.io/motoca"><div class="cap" style="background:linear-gradient(135deg,#2f6b35,#10230f)">MOTOCA</div><div class="tx"><b>Motoca</b><p>Plataforma com as dificuldades de empreender no Brasil.</p><span>Jogar →</span></div></a>
+   <a class="jogo" href="https://adegadoedu.github.io/NitroRush/"><div class="cap" style="background:linear-gradient(135deg,#c9871c,#5a2a06)">NITRO RUSH</div><div class="tx"><b>Nitro Rush</b><p>Corrida arcade direto no navegador.</p><span>Jogar →</span></div></a>
+  </div>
+ </div>
+</section>
+
+<section id="local" style="background:#fff;border-top:1px solid var(--linha)">
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Venha</div><h2>Horário e como chegar</h2><p>Rua Felice Del Paggio, 101 · Taboão da Serra (SP) · CEP 06786-370. A pizzaria Santo Forno fica na esquina.</p></div>
+  <div class="local">
+   <div>
+    <table class="tabela" id="horario">
+     <tr data-d="2"><td>Terça</td><td>a partir das 10h</td></tr>
+     <tr data-d="3"><td>Quarta</td><td>a partir das 10h</td></tr>
+     <tr data-d="4"><td>Quinta</td><td>a partir das 10h</td></tr>
+     <tr data-d="5"><td>Sexta</td><td>a partir das 10h</td></tr>
+     <tr data-d="6"><td>Sábado</td><td>a partir das 10h</td></tr>
+     <tr data-d="0"><td>Domingo</td><td>a partir das 10h</td></tr>
+     <tr data-d="1"><td>Segunda</td><td style="color:var(--suave)">folga</td></tr>
+    </table>
+    <div class="pico"><h4>Quer ser atendido rapidinho? Estes são os horários de mais movimento:</h4>
+     <ul><li>Todos os dias <b>18h às 19h</b></li><li>Sexta <b>19h às 22h</b></li><li>Sábado <b>16h às 22h</b></li><li>Domingo <b>13h às 16h</b></li></ul></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+     <a class="btn escuro" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Felice%20Del%20Paggio%2C%20101%2C%20Tabo%C3%A3o%20da%20Serra%20SP" target="_blank" rel="noopener">Abrir no mapa</a>
+     <a class="btn ouro" href="https://wa.me/5511976064523" target="_blank" rel="noopener">(11) 97606-4523</a>
+    </div>
+   </div>
+   <div class="mapa"><iframe title="Mapa da Adega do Edu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua%20Felice%20Del%20Paggio%2C%20101%2C%20Tabo%C3%A3o%20da%20Serra%20SP&amp;output=embed"></iframe></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Dúvidas</div><h2>Perguntas frequentes</h2></div>
+  <details><summary>Vocês fazem entrega?</summary><p>Ainda não. Clientes cadastrados podem reservar pelo app da comanda (Peça e retire) e buscar já separado no balcão.</p></details>
+  <details><summary>Quais formas de pagamento aceitam?</summary><p>Dinheiro, Pix, débito, crédito e vale-alimentação Alelo.</p></details>
+  <details><summary>Fazem saque?</summary><p>Não fazemos saque, nem por Pix nem por cartão. Todo valor que passa pelo caixa conta como faturamento e paga imposto.</p></details>
+  <details><summary>Posso abrir comanda e pagar depois?</summary><p>Clientes cadastrados podem abrir comanda com o prazo combinado no balcão e acompanhar tudo pelo celular.</p></details>
+  <details><summary>Abre todo dia?</summary><p>De terça a domingo, faça chuva ou faça sol, a partir das 10h. Segunda é dia de folga.</p></details>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b class="slab" style="font-size:20px">ADEGA <span class="script" style="color:var(--ouro)">do Edu</span></b><p style="margin-top:8px">Boa conversa, bons momentos. Desde 2023 em Taboão da Serra.</p></div>
+  <div><b>Endereço</b><p>Rua Felice Del Paggio, 101<br>Taboão da Serra (SP) · 06786-370</p></div>
+  <div><b>Contato</b><p><a href="https://wa.me/5511976064523">WhatsApp (11) 97606-4523</a><br>Terça a domingo, a partir das 10h</p></div>
+  <div class="legal"><strong>BEBA COM MODERAÇÃO · SE BEBER, NÃO DIRIJA</strong><br>Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
+ </div>
+</footer>
+<a class="zap" href="https://wa.me/5511976064523?text=Ol%C3%A1%2C%20Adega%20do%20Edu!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+(function(){
+ /* idade */
+ const ig=document.getElementById('idade');let ok=false;try{ok=localStorage.getItem('adega_18')==='1'}catch(e){}
+ if(!ok)ig.hidden=false;
+ document.getElementById('idSim').onclick=()=>{try{localStorage.setItem('adega_18','1')}catch(e){}ig.hidden=true};
+ document.getElementById('idNao').onclick=()=>{document.getElementById('idMenor').hidden=false};
+ /* hoje */
+ const d=new Date().getDay(),h=document.getElementById('hoje');
+ if(d===1){h.classList.add('folga');h.querySelector('span').textContent='Hoje é segunda: dia de folga. Voltamos amanhã às 10h.'}
+ else h.querySelector('span').textContent='Hoje estamos abertos a partir das 10h';
+ const tr=document.querySelector('#horario tr[data-d="'+d+'"]');if(tr)tr.classList.add('hj');
+ /* produtos: catálogo publicado pelo caixa (sem tabacaria) */
+ const URL_='https://pigxqmdmhnagghdzwvmu.supabase.co',KEY='sb_publishable_kUvkWcIttr3dcKMyab3dOA_2jW0taoi';
+ const grade=document.getElementById('grade'),filtros=document.getElementById('filtros'),busca=document.getElementById('busca'),mais=document.getElementById('mais');
+ let PS=[],cat='Todos',lim=24;
+ const fm=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ function desenhar(){const q=norm(busca.value);let ls=PS.filter(p=>(cat==='Todos'||p.cat===cat)&&(!q||norm(p.nome).includes(q)));
+  ls.sort((a,b)=>(!!a.de===!!b.de?(a.sem?1:0)-(b.sem?1:0)||a.nome.localeCompare(b.nome,'pt'):a.de?-1:1));
+  const tot=ls.length;ls=ls.slice(0,lim);mais.hidden=tot<=lim;
+  grade.innerHTML=ls.length?ls.map(p=>`<div class="prod${p.sem?' sem':''}">${p.sem?'<span class="tg">Em falta</span>':p.de?'<span class="tg">Promoção</span>':''}<b>${esc(p.nome)}</b><div class="pr">${p.de?`<span class="de">${fm(p.de)}</span>`:''}${fm(p.preco)}</div></div>`).join(''):'<div class="vazio">Nenhum produto encontrado.</div>'}
+ function abas(cs){filtros.insertAdjacentHTML('afterbegin',['Todos',...cs].map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join(''));
+  filtros.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;cat=b.dataset.c;lim=24;filtros.querySelectorAll('button[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));desenhar()})}
+ busca.addEventListener('input',()=>{lim=24;desenhar()});document.getElementById('verMais').onclick=()=>{lim+=24;desenhar()};
+ fetch(URL_+'/rest/v1/rpc/site_catalogo',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'})
+  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PS=(d&&d.prods||[]).filter(p=>p&&p.nome&&+p.preco>0);
+   if(!PS.length)throw 0;const cs=[...new Set(PS.map(p=>p.cat).filter(Boolean))];const ordem=['Adega','Bar','Mercearia','Doceria'];cs.sort((a,b)=>(ordem.indexOf(a)+1||9)-(ordem.indexOf(b)+1||9));abas(cs);desenhar()})
+  .catch(()=>{grade.innerHTML='<div class="vazio">Não deu para carregar a vitrine agora. Chame no WhatsApp que a gente te passa os preços.</div>'});
+})();
+</script>
+</body>
+</html>
