@@ -84,6 +84,8 @@ section{padding:72px 0}
 .prod .de{font-size:13px;color:var(--suave);text-decoration:line-through;margin-right:6px;font-family:'DM Sans'}
 .prod .tg{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:2px 7px;background:#f6d9a0;color:#7a4b06}
 .prod.sem{opacity:.55}
+.dest .prod{background:#21170d;border-color:#4a3720;color:var(--creme)}.dest .prod .pr{color:var(--ouro);font-size:24px}.dest .prod .de{color:#a8977a}.dest .prod .tg{background:var(--ouro);color:#1d1306}
+.cta-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--creme2);border:1px solid var(--linha)}
 .prod.sem .tg{background:#e6dccb;color:#6e5d48}
 .aviso{margin-top:18px;font-size:14px;color:var(--suave)}
 .vazio{padding:28px;border:1px dashed var(--linha);border-radius:14px;text-align:center;color:var(--suave)}
@@ -100,11 +102,11 @@ section{padding:72px 0}
 .bloco.claro ol{color:var(--tinta)}
 /* jogos */
 .jogos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.jogo{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--linha);text-decoration:none;display:flex;flex-direction:column}
-.jogo .cap{height:120px;display:flex;align-items:center;justify-content:center;font-family:'Alfa Slab One';font-size:30px;color:#fff;letter-spacing:.03em}
+.jogo{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--linha);text-decoration:none;display:flex;flex-direction:column;box-shadow:0 10px 30px #3b250f1a;transition:transform .15s,box-shadow .15s}.jogo:hover{transform:translateY(-3px);box-shadow:0 16px 40px #3b250f2e}
+.jogo .cap{height:128px;display:flex;align-items:center;justify-content:center;font-family:'Alfa Slab One';font-size:34px;color:#fff;letter-spacing:.02em;text-shadow:0 3px 0 #0006}
 .jogo .tx{padding:18px}
 .jogo .tx p{color:var(--suave);margin:4px 0 12px}
-.jogo .tx span{font-weight:700;color:var(--ouro2)}
+.jogo .tx b{font-size:19px}.jogo .tx span{font-weight:700;color:var(--ouro2);font-size:19px}
 /* horario e mapa */
 .local{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:stretch}
 .tabela{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
@@ -166,12 +168,12 @@ footer a{color:#e8d7b0}
   <a class="marca" href="#inicio"><img src="logo.jpg" alt=""><b>ADEGA<span>do Edu</span></b></a>
   <ul>
    <li><a href="#produtos">Produtos</a></li>
-   <li><a href="#comanda">Comanda</a></li>
-   <li><a href="#vale">Vale presente</a></li>
+   <li id="navDest" hidden><a href="#destaques">Destaques</a></li>
+   <li><a href="#vale">Vale-presente</a></li>
    <li><a href="#jogos">Jogos</a></li>
-   <li><a href="#local">Como chegar</a></li>
+   <li><a href="cardapio.html">Cardápio</a></li>
   </ul>
-  <a class="btn ouro sm wa" href="https://wa.me/5511976064523?text=Ol%C3%A1%2C%20Adega%20do%20Edu!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+  <a class="btn ouro sm" href="https://adegadoedu.github.io/Comanda/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Meu Pedido</a>
  </div>
 </header>
 
@@ -204,12 +206,20 @@ footer a{color:#e8d7b0}
  </div>
 </section>
 
+<section id="destaques" hidden style="background:var(--tinta);color:var(--creme)">
+ <div class="wrap">
+  <div class="titulo"><div class="kicker">Promoções da semana</div><h2 style="color:var(--creme)">Destaques</h2><p style="color:#d1c19e">Preço especial enquanto durar o estoque.</p></div>
+  <div class="grade dest" id="gradeDest"></div>
+ </div>
+</section>
+
 <section id="produtos">
  <div class="wrap">
   <div class="titulo"><div class="kicker">Vitrine</div><h2>Produtos e preços</h2><p>Os mesmos preços do balcão, atualizados pelo caixa da Adega.</p></div>
   <div class="filtros" id="filtros"><input id="busca" type="search" placeholder="Buscar produto…" aria-label="Buscar produto"></div>
   <div class="grade" id="grade"><div class="vazio">Carregando os produtos…</div></div>
   <div class="mais" id="mais" hidden><button class="btn escuro sm" id="verMais">Ver mais produtos</button></div>
+  <div class="cta-card"><div><b style="font-size:17px">Cardápio completo</b><div style="color:var(--suave)">Todos os produtos numa página só, para ver na mesa ou imprimir.</div></div><a class="btn escuro" href="cardapio.html">Ver cardápio</a></div>
   <p class="aviso">Preços da loja física, sujeitos a alteração sem aviso. Venda de bebidas alcoólicas proibida para menores de 18 anos. Produtos de tabacaria não são anunciados on-line.</p>
  </div>
 </section>
@@ -251,11 +261,13 @@ footer a{color:#e8d7b0}
 
 <section id="jogos">
  <div class="wrap">
-  <div class="titulo"><div class="kicker">Para jogar</div><h2>Os jogos da Adega</h2><p>Feitos aqui mesmo. No Tycoon você administra a sua adega e pode trocar o dinheiro do jogo por cupom de desconto de verdade.</p></div>
+  <div class="titulo"><div class="kicker" style="letter-spacing:.3em">Pixel jogos</div>
+   <h2 style="display:flex;align-items:center;gap:14px"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><path d="M14 8h36c7 0 11 5 12 12l2 12c1 6-3 11-8 11-4 0-6-3-9-7l-2-3H19l-2 3c-3 4-5 7-9 7-5 0-9-5-8-11l2-12C3 13 7 8 14 8Z" fill="#2b2f3a"/><rect x="11" y="19" width="14" height="5" rx="1.5" fill="#f5c518"/><rect x="15.5" y="14.5" width="5" height="14" rx="1.5" fill="#f5c518"/><circle cx="45" cy="17" r="3.2" fill="#e74c3c"/><circle cx="51" cy="22" r="3.2" fill="#2ecc71"/><circle cx="39" cy="22" r="3.2" fill="#3498db"/><circle cx="45" cy="27" r="3.2" fill="#f5c518"/><rect x="24" y="12" width="16" height="8" rx="3" fill="#4b5bd6"/><path d="M28 2l2 5M36 2l-2 5M32 0v6" stroke="#e8a22b" stroke-width="2.4" stroke-linecap="round"/></svg>Os jogos da Adega</h2>
+   <p>Curta os jogos do nosso <b>hub gamer</b>, com clássicos, desafios e muita diversão direto no site da Adega do Edu. Escolha seu jogo e comece a jogar agora!</p></div>
   <div class="jogos">
-   <a class="jogo" href="https://adegadoedu.github.io/Tycoon/"><div class="cap" style="background:linear-gradient(135deg,#a67e42,#4a2e17)">TYCOON</div><div class="tx"><b>Adega do Edu Tycoon</b><p>Monte e cuide da sua adega. Para todas as idades.</p><span>Jogar →</span></div></a>
-   <a class="jogo" href="https://adegadoedu.github.io/motoca"><div class="cap" style="background:linear-gradient(135deg,#2f6b35,#10230f)">MOTOCA</div><div class="tx"><b>Motoca</b><p>Plataforma com as dificuldades de empreender no Brasil.</p><span>Jogar →</span></div></a>
-   <a class="jogo" href="https://adegadoedu.github.io/NitroRush/"><div class="cap" style="background:linear-gradient(135deg,#c9871c,#5a2a06)">NITRO RUSH</div><div class="tx"><b>Nitro Rush</b><p>Corrida arcade direto no navegador.</p><span>Jogar →</span></div></a>
+   <a class="jogo" href="https://adegadoedu.github.io/Tycoon/"><div class="cap" style="background:linear-gradient(160deg,#a8762e,#4a2a0c)">TYCOON</div><div class="tx"><b>Adega do Edu Tycoon</b><p>Monte e gerencie a sua própria adega, expanda o negócio e seja a adega mais famosa da região. O dinheiro do jogo vira cupom de desconto de verdade.</p><span>Jogar →</span></div></a>
+   <a class="jogo" href="https://adegadoedu.github.io/motoca"><div class="cap" style="background:linear-gradient(160deg,#2f8a36,#0f2a10)">MOTOCA</div><div class="tx"><b>Motoca</b><p>Corra, pule e supere os obstáculos de quem empreende no Brasil, numa aventura de plataforma com o Motoca.</p><span>Jogar →</span></div></a>
+   <a class="jogo" href="https://adegadoedu.github.io/NitroRush/"><div class="cap" style="background:linear-gradient(160deg,#e09a1c,#5a2a06)">NITRO RUSH</div><div class="tx"><b>Nitro Rush</b><p>Corridas eletrizantes, nitro, velocidade e muita adrenalina!</p><span>Jogar →</span></div></a>
   </div>
  </div>
 </section>
@@ -292,7 +304,7 @@ footer a{color:#e8d7b0}
   <details><summary>Vocês fazem entrega?</summary><p>Ainda não. Clientes cadastrados podem reservar pelo app da comanda (Peça e retire) e buscar já separado no balcão.</p></details>
   <details><summary>Quais formas de pagamento aceitam?</summary><p>Dinheiro, Pix, débito, crédito e vale-alimentação Alelo.</p></details>
   <details><summary>Fazem saque?</summary><p>Não fazemos saque, nem por Pix nem por cartão. Todo valor que passa pelo caixa conta como faturamento e paga imposto.</p></details>
-  <details><summary>Posso abrir comanda e pagar depois?</summary><p>Clientes cadastrados podem abrir comanda com o prazo combinado no balcão e acompanhar tudo pelo celular.</p></details>
+  <details><summary>Vocês vendem fiado?</summary><p>Não. A Adega não trabalha com fiado. A comanda serve para você acompanhar pelo celular o que está consumindo e pagar antes de ir embora, por Pix, cartão ou dinheiro.</p></details>
   <details><summary>Abre todo dia?</summary><p>De terça a domingo, faça chuva ou faça sol. Terça a sexta das 12h à meia-noite, sábado das 10h à meia-noite e domingo das 10h às 19h. Segunda é dia de folga.</p></details>
  </div>
 </section>
@@ -343,7 +355,7 @@ footer a{color:#e8d7b0}
  busca.addEventListener('input',()=>{lim=24;desenhar()});document.getElementById('verMais').onclick=()=>{lim+=24;desenhar()};
  fetch(URL_+'/rest/v1/rpc/site_catalogo',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'})
   .then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PS=(d&&d.prods||[]).filter(p=>p&&p.nome&&+p.preco>0);
-   if(!PS.length)throw 0;const cs=[...new Set(PS.map(p=>p.cat).filter(Boolean))];const ordem=['Adega','Bar','Mercearia','Doceria'];cs.sort((a,b)=>(ordem.indexOf(a)+1||9)-(ordem.indexOf(b)+1||9));abas(cs);desenhar()})
+   if(!PS.length)throw 0;const ds=PS.filter(p=>p.de&&!p.sem).sort((a,b)=>(b.de-b.preco)/b.de-(a.de-a.preco)/a.de).slice(0,8);if(ds.length){document.getElementById('destaques').hidden=false;document.getElementById('navDest').hidden=false;document.getElementById('gradeDest').innerHTML=ds.map(p=>`<div class="prod"><span class="tg">-${Math.round((1-p.preco/p.de)*100)}%</span><b>${esc(p.nome)}</b><div class="pr"><span class="de">${fm(p.de)}</span>${fm(p.preco)}</div></div>`).join('')}const cs=[...new Set(PS.map(p=>p.cat).filter(Boolean))];const ordem=['Adega','Bar','Mercearia','Doceria'];cs.sort((a,b)=>(ordem.indexOf(a)+1||9)-(ordem.indexOf(b)+1||9));abas(cs);desenhar()})
   .catch(()=>{grade.innerHTML='<div class="vazio">Não deu para carregar a vitrine agora. Chame no WhatsApp que a gente te passa os preços.</div>'});
 })();
 </script>

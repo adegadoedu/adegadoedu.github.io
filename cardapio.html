@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio · Adega do Edu</title>
+<meta name="description" content="Cardápio da Adega do Edu com todos os produtos e preços. Taboão da Serra (SP).">
+<meta property="og:title" content="Cardápio · Adega do Edu">
+<meta property="og:description" content="Cerveja gelada, drinks, doses e petiscos. Veja todos os preços.">
+<meta property="og:image" content="https://adegadoedu.github.io/og.jpg">
+<meta name="theme-color" content="#0b0805">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'Alfa Slab One';src:url(fontes/alfa-slab-one-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Kaushan Script';src:url(fontes/kaushan-script-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';src:url(fontes/dm-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(fontes/dm-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--preto:#0b0805;--creme:#efe2c4;--ouro:#e8a22b;--mad:#2a1a0e;--linha:#4a3720;--suave:#b8a684}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:radial-gradient(900px 400px at 80% 0%,#3b2513 0%,transparent 60%),var(--preto);color:var(--creme);min-height:100vh;line-height:1.4}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 60px}
+.barra{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border-radius:12px;padding:10px 16px;border:0;cursor:pointer}
+.btn.ouro{background:var(--ouro);color:#1d1306}.btn.linha{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 2px #6b5233}
+.topo{text-align:center;margin-bottom:26px}
+.topo img{width:132px;height:132px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 0 4px #2a1a0e,0 0 0 6px #6b5233}
+.topo h1{font-family:'Alfa Slab One';font-weight:400;font-size:clamp(34px,6vw,54px);letter-spacing:.04em;line-height:1}
+.topo h1 span{font-family:'Kaushan Script';color:var(--ouro);display:block;font-size:.62em;letter-spacing:0;margin-top:4px}
+.topo p{color:var(--suave);margin-top:8px}
+.busca{display:block;width:100%;max-width:420px;margin:0 auto 26px;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--linha);background:#16100a;color:var(--creme)}
+.cols{columns:2 420px;column-gap:40px}
+.cat{break-inside:avoid;margin-bottom:30px}
+.cat h2{font-family:'Alfa Slab One';font-weight:400;font-size:24px;color:var(--ouro);letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--linha);padding-bottom:6px;margin-bottom:10px}
+.it{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:16.5px}
+.it .n{flex:0 1 auto}
+.it .pt{flex:1 1 auto;border-bottom:2px dotted #5a4529;transform:translateY(-4px);min-width:16px}
+.it .v{font-weight:700;white-space:nowrap}
+.it .de{color:#8c7a5c;text-decoration:line-through;font-weight:400;font-size:14px;margin-right:6px}
+.it .pr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--ouro);color:#1d1306;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.it.sem{opacity:.45}.it.sem .v::after{content:' · em falta';font-weight:400;font-size:13px}
+.vazio{text-align:center;color:var(--suave);padding:30px;border:1px dashed var(--linha);border-radius:14px}
+.rod{text-align:center;color:var(--suave);font-size:13px;margin-top:20px;border-top:1px solid #2d2115;padding-top:16px}
+.rod b{color:var(--ouro);letter-spacing:.06em}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;color:#111}
+ .barra,.busca{display:none}
+ .topo img{width:90px;height:90px;box-shadow:none}
+ .topo p,.rod{color:#555}
+ .cat h2{color:#8a5a0c;border-color:#ccc}
+ .it{font-size:12.5px;padding:3px 0}.it .pt{border-color:#bbb}.it .de{color:#888}.it .pr{background:#eee;color:#111}
+ .cols{columns:2;column-gap:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="barra">
+  <a class="btn linha" href="./">← Voltar ao site</a>
+  <span style="display:flex;gap:8px"><button class="btn linha" id="comp" type="button">Compartilhar</button><button class="btn ouro" type="button" onclick="print()">Imprimir</button></span>
+ </div>
+ <div class="topo">
+  <img src="logo.jpg" alt="Adega do Edu">
+  <h1>CARDÁPIO<span>Adega do Edu</span></h1>
+  <p>Rua Felice Del Paggio, 101 · Taboão da Serra · WhatsApp (11) 97606-4523</p>
+ </div>
+ <input class="busca" id="busca" type="search" placeholder="Buscar no cardápio…" aria-label="Buscar no cardápio">
+ <div id="lista"><div class="vazio">Carregando o cardápio…</div></div>
+ <div class="rod">Preços da loja física, sujeitos a alteração. <span id="atual"></span><br><b>BEBA COM MODERAÇÃO · SE BEBER, NÃO DIRIJA</b><br>Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
+</div>
+<script>
+(function(){
+ const URL_='https://pigxqmdmhnagghdzwvmu.supabase.co',KEY='sb_publishable_kUvkWcIttr3dcKMyab3dOA_2jW0taoi';
+ const lista=document.getElementById('lista'),busca=document.getElementById('busca');let PS=[];
+ const fm=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const ORD=['Adega','Bar','Mercearia','Doceria'];
+ function desenhar(){const q=norm(busca.value);const ls=PS.filter(p=>!q||norm(p.nome).includes(q));
+  if(!ls.length){lista.innerHTML='<div class="vazio">Nada encontrado.</div>';return}
+  const cats=[...new Set(ls.map(p=>p.cat))].sort((a,b)=>(ORD.indexOf(a)+1||9)-(ORD.indexOf(b)+1||9)||a.localeCompare(b,'pt'));
+  lista.innerHTML='<div class="cols">'+cats.map(c=>`<div class="cat"><h2>${esc(c)}</h2>${ls.filter(p=>p.cat===c).sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(p=>`<div class="it${p.sem?' sem':''}"><span class="n">${esc(p.nome)}${p.de?'<span class="pr">promo</span>':''}</span><span class="pt"></span><span class="v">${p.de?`<span class="de">${fm(p.de)}</span>`:''}${fm(p.preco)}</span></div>`).join('')}</div>`).join('')+'</div>'}
+ busca.addEventListener('input',desenhar);
+ document.getElementById('comp').onclick=async()=>{const d={title:'Cardápio · Adega do Edu',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Link do cardápio copiado.')}}catch(e){}};
+ fetch(URL_+'/rest/v1/rpc/site_catalogo',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'})
+  .then(r=>r.ok?r.json():Promise.reject()).then(d=>{PS=(d&&d.prods||[]).filter(p=>p&&p.nome&&+p.preco>0);if(!PS.length)throw 0;
+   document.getElementById('atual').textContent='Atualizado em '+new Date().toLocaleDateString('pt-BR')+'.';desenhar()})
+  .catch(()=>{lista.innerHTML='<div class="vazio">Não deu para carregar o cardápio agora. Chame no WhatsApp (11) 97606-4523.</div>'});
+})();
+</script>
+</body>
+</html>
